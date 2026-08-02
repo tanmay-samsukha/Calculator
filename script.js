@@ -5,6 +5,71 @@ let expression = "";
 
 function updateScreen() {
     screen.value = expression;
+    function tokenize(expr){
+
+    const tokens=[];
+
+    let number="";
+
+    for(let i=0;i<expr.length;i++){
+
+        const ch=expr[i];
+
+        // Number or decimal
+        if("0123456789.".includes(ch)){
+
+            number+=ch;
+
+        }
+
+        else{
+
+            if(number!==""){
+
+                tokens.push(parseFloat(number));
+
+                number="";
+
+            }
+
+            // Ignore spaces
+            if(ch===" ")
+                continue;
+
+            // Operators
+            if("+-−×÷*/()^%".includes(ch)){
+
+                tokens.push(ch);
+
+            }
+
+            // Constants
+            else if(ch==="π"){
+
+                tokens.push(Math.PI);
+
+            }
+
+            else if(ch==="e"){
+
+                tokens.push(Math.E);
+
+            }
+
+        }
+
+    }
+
+    // Last number
+    if(number!==""){
+
+        tokens.push(parseFloat(number));
+
+    }
+
+    return tokens;
+
+    }
 }
 
 // Convert pretty symbols to JS operators
