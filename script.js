@@ -4,8 +4,9 @@ const history = document.getElementById("history");
 let expression = "";
 
 function updateScreen() {
-    screen.value = expression;
-    function tokenize(expr){
+    screen.value = expression;}
+
+function tokenize(expr){
 
     const tokens=[];
 
@@ -70,7 +71,7 @@ function updateScreen() {
     return tokens;
 
     }
-}
+
 
 // Convert pretty symbols to JS operators
 function append(value) {
@@ -206,3 +207,6 @@ document.addEventListener("keydown",(e)=>{
         document.querySelector(".equals").click();
 
 });
+console.log(
+tokenize("(12+5)×9÷3")
+);
